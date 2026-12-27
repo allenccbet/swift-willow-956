@@ -1,7 +1,7 @@
-FROM node:22-alpine
+FROM node:26-alpine
 RUN apk add --no-cache git ffmpeg libwebp-tools python3 make g++
-ADD https://api.github.com/repos/souravkl11/raganork-md/git/refs/heads/main version.json
-RUN git clone -b main https://github.com/souravkl11/raganork-md /rgnk
+ADD https://codeload.github.com/souravkl11/raganork-md/tar.gz/refs/heads/main /tmp/main.tar.gz
+RUN git clone --depth 1 -b main https://github.com/souravkl11/raganork-md /rgnk
 WORKDIR /rgnk
 RUN mkdir -p temp
 ENV TZ=Asia/Kolkata
